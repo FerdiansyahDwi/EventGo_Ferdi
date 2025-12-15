@@ -1,6 +1,7 @@
 package com.example.eventgo.adapter
 
 import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -41,15 +42,15 @@ class OrderAdapter (
     override fun onBindViewHolder(holder: OrderViewHolder, position: Int) {
         val order = orderList[position]
 
-        // Bind data biasa (untuk card kecil)
-        holder.tvEventName.text = order.eventName
-        holder.tvEventDate.text = order.eventDate
+        holder.tvEventName.text = order.eventData?.title ?: "Event Tidak Dikenal"
+        holder.tvEventDate.text = order.eventData?.date ?: "-"
         holder.tvQuantity.text = "Jumlah: ${order.quantity} Tiket"
         val formattedTotal = String.format(Locale("in", "ID"), "%,d", order.totalPrice.toLong())
         holder.tvTotalPrice.text = "Total: Rp$formattedTotal"
 
-        // Buat QR Code kecil
-        generateQrCode(holder.ivQrCode, order.id ?: "INVALID_ID", 150) // 150px
+        // qr code kecil
+        val orderIdString = order.id?.toString() ?: "INVALID"
+        generateQrCode(holder.ivQrCode, orderIdString, 150)
 
         holder.cardView.setOnClickListener {
             showTicketDialog(order)
@@ -62,7 +63,6 @@ class OrderAdapter (
         val dialogView = inflater.inflate(R.layout.dialog_ticket_detail, null)
         builder.setView(dialogView)
 
-        // Inisialisasi semua view di dalam dialog
         val ivEventImage = dialogView.findViewById<ImageView>(R.id.ivEventImage)
         val tvEventName = dialogView.findViewById<TextView>(R.id.tvEventName)
         val tvEventDate = dialogView.findViewById<TextView>(R.id.tvEventDate)
@@ -72,27 +72,25 @@ class OrderAdapter (
         val ivQrCodeLarge = dialogView.findViewById<ImageView>(R.id.ivQrCodeLarge)
         val btnClose = dialogView.findViewById<Button>(R.id.btnClose)
 
-        // Isi data ke dalam view
         Glide.with(context)
-            .load(order.eventImageUrl)
+            .load(order.eventData?.imageUrl)
             .placeholder(R.drawable.ic_image_placeholder)
             .into(ivEventImage)
 
-        tvEventName.text = order.eventName
-        tvEventDate.text = order.eventDate
+        tvEventName.text = order.eventData?.title ?: "-"
+        tvEventDate.text = order.eventData?.date ?: "-"
         tvBuyerName.text = "Pemesan: ${order.buyerName}"
         tvQuantity.text = "Jumlah: ${order.quantity} Tiket"
         val formattedTotal = String.format(Locale("in", "ID"), "%,d", order.totalPrice.toLong())
         tvTotalPrice.text = "Total: Rp$formattedTotal"
 
-        // Buat QR Code besar
-        generateQrCode(ivQrCodeLarge, order.id ?: "INVALID_ID", 600) // 600px
+        // qr code besar
+        val orderIdString = order.id?.toString() ?: "INVALID"
+        generateQrCode(ivQrCodeLarge, orderIdString, 600)
 
-        // Tampilkan dialog
         val dialog = builder.create()
         dialog.show()
 
-        // Atur tombol tutup
         btnClose.setOnClickListener {
             dialog.dismiss()
         }
@@ -107,6 +105,7 @@ class OrderAdapter (
             imageView.setImageBitmap(bitmap)
         } catch (e: Exception) {
             e.printStackTrace()
+            imageView.setBackgroundColor(Color.LTGRAY)
         }
     }
 

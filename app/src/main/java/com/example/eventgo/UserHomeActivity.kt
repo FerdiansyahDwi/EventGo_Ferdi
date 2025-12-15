@@ -3,6 +3,7 @@ package com.example.eventgo
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
 import com.example.eventgo.databinding.ActivityUserHomeBinding
 import com.google.firebase.auth.FirebaseAuth
 
@@ -16,28 +17,23 @@ class UserHomeActivity : AppCompatActivity() {
         binding = ActivityUserHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        auth = FirebaseAuth.getInstance()
-
-        binding.btnViewEvents.setOnClickListener {
-            startActivity(Intent(this, EventListActivity::class.java))
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+        // Load halaman pertama (Home)
+        loadFragment(HomeFragment())
+        // Listener Menu Bawah
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> loadFragment(HomeFragment())
+                R.id.nav_favorite -> loadFragment(FavoriteFragment())
+                R.id.nav_ticket -> loadFragment(TicketFragment())
+                R.id.nav_profile -> loadFragment(ProfileFragment())
+            }
+            true
         }
+    }
 
-        binding.btnMyTickets.setOnClickListener {
-            startActivity(Intent(this, MyTicketsActivity::class.java))
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
-        }
-
-        binding.btnLogout.setOnClickListener {
-            auth.signOut()
-
-            SessionManager.clearSession()
-
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
-            finish()
-            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
-        }
+    private fun loadFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .commit()
     }
 }

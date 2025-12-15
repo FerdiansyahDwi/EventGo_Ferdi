@@ -1,40 +1,46 @@
 package com.example.eventgo.usecase
 
+import com.example.eventgo.api.RetrofitClient
 import com.example.eventgo.entity.Order
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.database.ValueEventListener
+import com.example.eventgo.entity.OrderListResponse
+import com.example.eventgo.entity.SingleOrderResponse
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class OrderUseCase {
-    private val dbRef = FirebaseDatabase.getInstance().getReference("users")
 
-    //Menyimpan order ke node spesifik pengguna: /users/{userId}/my_tickets/{orderId}
-    fun addOrder(userId: String, order: Order, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
-        // Buat key di bawah /users/{userId}/my_tickets/
-        val key = dbRef.child(userId).child("my_tickets").push().key ?: return
-        order.id = key
-        order.userId = userId
-
-        dbRef.child(userId).child("my_tickets").child(key).setValue(order)
-            .addOnSuccessListener { onSuccess() }
-            .addOnFailureListener { onError(it) }
-    }
-
-    //Mengambil SEMUA order HANYA untuk pengguna yang sedang login
-    fun getOrdersForUser(userId: String, onResult: (List<Order>) -> Unit) {
-        val query = dbRef.child(userId).child("my_tickets")
-
-        query.addValueEventListener(object : ValueEventListener {
-            override fun onDataChange(snapshot: DataSnapshot) {
-                val list = mutableListOf<Order>()
-                for (data in snapshot.children) {
-                    data.getValue(Order::class.java)?.let { list.add(it) }
+    // 1. CREATE: Kirim Pesanan ke Laravel
+    fun addOrder(order: Order, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        RetrofitClient.instance.createOrder(order).enqueue(object : Callback<SingleOrderResponse> {
+            override fun onResponse(call: Call<SingleOrderResponse>, response: Response<SingleOrderResponse>) {
+                if (response.isSuccessful && response.body()?.success == true) {
+                    onSuccess()
+                } else {
+                    onError(Exception("Gagal Order: ${response.message()}"))
                 }
-                onResult(list)
             }
 
-            override fun onCancelled(error: DatabaseError) {
+            override fun onFailure(call: Call<SingleOrderResponse>, t: Throwable) {
+                onError(Exception("Error Koneksi: ${t.message}"))
+            }
+        })
+    }
+
+    // 2. READ: Ambil Tiket Saya dari Laravel
+    fun getOrdersForUser(userId: String, onResult: (List<Order>) -> Unit) {
+        RetrofitClient.instance.getUserOrders(userId).enqueue(object : Callback<OrderListResponse> {
+            override fun onResponse(call: Call<OrderListResponse>, response: Response<OrderListResponse>) {
+                if (response.isSuccessful) {
+                    val orders = response.body()?.data ?: emptyList()
+                    onResult(orders)
+                } else {
+                    onResult(emptyList())
+                }
+            }
+
+            override fun onFailure(call: Call<OrderListResponse>, t: Throwable) {
+                onResult(emptyList())
             }
         })
     }

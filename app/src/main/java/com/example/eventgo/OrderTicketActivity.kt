@@ -166,22 +166,19 @@ class OrderTicketActivity : AppCompatActivity() {
             return
         }
 
-        // Buat objek Order baru
+        val eventIdLong = eventId?.toLongOrNull() ?: 0L
+
         val order = Order(
-            eventId = eventId ?: "",
+            eventId = eventIdLong,
             userId = currentUser.uid,
             buyerName = mainBuyerName,
             buyerEmail = currentUser.email ?: "",
-            eventName = eventName ?: "",
-            eventDate = eventDate ?: "",
-            eventLocation = eventLocation ?: "",
-            eventImageUrl = eventImageUrl ?: "",
             quantity = quantity,
             totalPrice = totalPrice
         )
 
         // Simpan ke database
-        orderUseCase.addOrder(currentUser.uid, order, {
+        orderUseCase.addOrder(order, {
             Toast.makeText(this, "Pemesanan berhasil!", Toast.LENGTH_SHORT).show()
 
             val intent = Intent(this, MyTicketsActivity::class.java)

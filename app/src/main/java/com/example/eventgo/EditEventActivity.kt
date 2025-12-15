@@ -133,7 +133,19 @@ class EditEventActivity : AppCompatActivity() {
                     // Tampilkan di form
                     binding.etEventName.setText(it.title)
                     binding.etDescription.setText(it.description)
-                    binding.etDate.setText(it.date)
+
+                    try {
+                        val inputFormat = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+                        val outputFormat = java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.US)
+
+                        val dateObj = inputFormat.parse(it.date)
+                        val formattedDate = outputFormat.format(dateObj!!)
+
+                        binding.etDate.setText(formattedDate)
+                    } catch (e: Exception) {
+                        binding.etDate.setText(it.date)
+                    }
+                    
                     binding.etLocation.setText(it.location)
                     val priceAsLong = it.price.toLong()
                     binding.etPrice.setText(priceAsLong.toString())

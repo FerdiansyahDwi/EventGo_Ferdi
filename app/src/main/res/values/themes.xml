@@ -52,4 +52,9 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:background">@android:color/transparent</item>
     </style>
+
+    <style name="ThemeOverlay.SearchView.EventGo" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:editTextColor">@color/soft_blue_dark</item>
+        <item name="android:textColorHint">@color/soft_blue_accent</item>
+    </style>
 </resources>

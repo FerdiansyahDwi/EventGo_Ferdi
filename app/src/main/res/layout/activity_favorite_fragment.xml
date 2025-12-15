@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Event Favorit Kamu"
+        android:textColor="@color/soft_blue_accent"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/tvEmptyFavorite"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="Belum ada event yang ditambahkan ke favorit."
+        android:gravity="center"
+        android:textColor="@color/text_dark"
+        android:textSize="16sp"
+        android:visibility="gone"/> <androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/rvFavorites"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+
+</LinearLayout>
