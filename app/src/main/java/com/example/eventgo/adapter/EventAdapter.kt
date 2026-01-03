@@ -10,6 +10,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.eventgo.EditEventActivity
@@ -94,7 +95,10 @@ class EventAdapter(
         holder.btnEdit.setOnClickListener {
             val intent = Intent(context, EditEventActivity::class.java)
             intent.putExtra("event_id", event.id.toString())
-            context.startActivity(intent)
+
+            if (context is AppCompatActivity) {
+                context.startActivityForResult(intent, 200)
+            }
         }
 
         // Tombol DELETE
@@ -159,6 +163,14 @@ class EventAdapter(
             eventList.removeAt(position)
             notifyItemRemoved(position)
             notifyItemRangeChanged(position, eventList.size)
+        }
+    }
+
+    fun updateSingleItem(updatedEvent: Event) {
+        val index = eventList.indexOfFirst { it.id == updatedEvent.id }
+        if (index != -1) {
+            eventList[index] = updatedEvent
+            notifyItemChanged(index)
         }
     }
 }

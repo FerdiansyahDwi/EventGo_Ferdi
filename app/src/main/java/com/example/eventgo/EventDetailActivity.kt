@@ -23,6 +23,12 @@ class EventDetailActivity : AppCompatActivity() {
         binding = ActivityEventDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Tombol Back
+        binding.btnBack.setOnClickListener {
+            finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
+
         eventId = intent.getStringExtra("event_id")
 
         // Panggil fungsi load data

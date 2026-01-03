@@ -52,6 +52,12 @@ class CreateEventActivity : AppCompatActivity() {
         binding = ActivityCreateEventBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Tombol Back
+        binding.btnBack.setOnClickListener {
+            finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
+
         // Konfigurasi Cloudinary
         val config = mapOf(
             "cloud_name" to "dqs99dmch",

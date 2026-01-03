@@ -23,6 +23,8 @@ class OrderAdapter (
     private var orderList: List<Order>
 ) : RecyclerView.Adapter<OrderAdapter.OrderViewHolder>() {
 
+    private val BASE_URL = "http://192.168.30.249:8000"
+
     inner class OrderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvEventName: TextView = view.findViewById(R.id.tvEventName)
         val tvEventDate: TextView = view.findViewById(R.id.tvEventDate)
@@ -48,9 +50,8 @@ class OrderAdapter (
         val formattedTotal = String.format(Locale("in", "ID"), "%,d", order.totalPrice.toLong())
         holder.tvTotalPrice.text = "Total: Rp$formattedTotal"
 
-        // qr code kecil
-        val orderIdString = order.id?.toString() ?: "INVALID"
-        generateQrCode(holder.ivQrCode, orderIdString, 150)
+        val qrContent = "$BASE_URL/check-ticket/${order.id}"
+        generateQrCode(holder.ivQrCode, qrContent, 150)
 
         holder.cardView.setOnClickListener {
             showTicketDialog(order)
@@ -84,9 +85,8 @@ class OrderAdapter (
         val formattedTotal = String.format(Locale("in", "ID"), "%,d", order.totalPrice.toLong())
         tvTotalPrice.text = "Total: Rp$formattedTotal"
 
-        // qr code besar
-        val orderIdString = order.id?.toString() ?: "INVALID"
-        generateQrCode(ivQrCodeLarge, orderIdString, 600)
+        val qrContent = "$BASE_URL/check-ticket/${order.id}"
+        generateQrCode(ivQrCodeLarge, qrContent, 600)
 
         val dialog = builder.create()
         dialog.show()

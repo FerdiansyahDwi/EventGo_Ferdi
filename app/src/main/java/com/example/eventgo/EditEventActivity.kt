@@ -43,6 +43,12 @@ class EditEventActivity : AppCompatActivity() {
         binding = ActivityEditEventBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Tombol Back
+        binding.btnBack.setOnClickListener {
+            finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
+
         val config = mapOf(
             "cloud_name" to "dqs99dmch",
             "api_key" to "871657475853684",
@@ -145,7 +151,7 @@ class EditEventActivity : AppCompatActivity() {
                     } catch (e: Exception) {
                         binding.etDate.setText(it.date)
                     }
-                    
+
                     binding.etLocation.setText(it.location)
                     val priceAsLong = it.price.toLong()
                     binding.etPrice.setText(priceAsLong.toString())
@@ -164,7 +170,6 @@ class EditEventActivity : AppCompatActivity() {
         }
     }
 
-    // Fungsi ini adalah yang "merah" (hilang) sebelumnya
     private fun searchLocationAndUpdateMarker(address: String) {
         if (address.isNotEmpty()) {
             fetchCoordinatesFromAddress(address, true)
@@ -239,6 +244,10 @@ class EditEventActivity : AppCompatActivity() {
     private fun updateEventInDatabase(event: Event) {
         eventUseCase.updateEvent(event, {
             Toast.makeText(this, "Event berhasil diperbarui", Toast.LENGTH_SHORT).show()
+
+            // sinyal ke EventListActivity
+            setResult(RESULT_OK)
+
             finish()
             overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
         }, {

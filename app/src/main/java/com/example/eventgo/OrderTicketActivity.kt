@@ -34,6 +34,12 @@ class OrderTicketActivity : AppCompatActivity() {
         binding = ActivityOrderTicketBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Tombol back
+        binding.btnBack.setOnClickListener {
+            finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
+
         auth = FirebaseAuth.getInstance()
 
         // Ambil data event dari Intent

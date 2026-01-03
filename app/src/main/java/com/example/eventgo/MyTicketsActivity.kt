@@ -1,5 +1,6 @@
 package com.example.eventgo
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.animation.AnimationUtils
@@ -24,7 +25,16 @@ class MyTicketsActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbar)
-        supportActionBar?.setDisplayShowTitleEnabled(true) // Tampilkan judul
+        supportActionBar?.setDisplayShowTitleEnabled(true)
+
+        // Tombol Back
+        binding.toolbar.setNavigationOnClickListener {
+            val intent = Intent(this, UserHomeActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+            startActivity(intent)
+            finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
 
         auth = FirebaseAuth.getInstance()
 

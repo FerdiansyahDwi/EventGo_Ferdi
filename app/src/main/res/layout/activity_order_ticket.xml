@@ -8,6 +8,10 @@
     android:background="@color/background_light"
     tools:context=".OrderTicketActivity">
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -139,4 +143,17 @@
             android:backgroundTint="@color/soft_blue_dark" />
 
     </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="start|top"
+            android:layout_margin="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Back"
+            app:tint="@color/soft_blue_accent" />
+
+    </FrameLayout>
 </ScrollView>

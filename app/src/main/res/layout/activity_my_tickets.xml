@@ -18,7 +18,8 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@color/soft_blue_primary"
             app:title="Tiket Saya"
-            app:titleTextColor="@color/text_dark" />
+            app:titleTextColor="@color/text_dark"
+            app:navigationIcon="@drawable/ic_arrow_back"/>
     </com.google.android.material.appbar.AppBarLayout>
 
     <TextView

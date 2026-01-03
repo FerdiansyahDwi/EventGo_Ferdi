@@ -15,11 +15,27 @@
       },
       "oauth_client": [
         {
+          "client_id": "840274254049-k3tr2kbh22jcq6v3qci5ahc653amasfl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.eventgo",
+            "certificate_hash": "0c1695cd3be5d9b74b2e73a6fc590942b6d79d38"
+          }
+        },
+        {
           "client_id": "840274254049-onf6h68l4rn18p5r0c43ljtv9bosqo5f.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.eventgo",
             "certificate_hash": "25d1930461270fea761c0e47899bfb502659b877"
+          }
+        },
+        {
+          "client_id": "840274254049-rnqc80vucveqtfuc0kov9j01jjcdfafc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.eventgo",
+            "certificate_hash": "8c1b5447416164b70240b80fa9321f8beb33bf24"
           }
         },
         {

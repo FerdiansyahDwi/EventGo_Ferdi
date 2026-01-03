@@ -19,7 +19,8 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@color/soft_blue_primary"
             app:title="Daftar Event"
-            app:titleTextColor="@color/text_dark">
+            app:titleTextColor="@color/text_dark"
+            app:navigationIcon="@drawable/ic_arrow_back">
 
             <androidx.appcompat.widget.SearchView
                 android:id="@+id/searchView"
@@ -28,7 +29,7 @@
                 app:iconifiedByDefault="false"
                 app:queryBackground="@android:color/transparent"
                 app:queryHint="Cari event..."
-                app:searchIcon="@drawable/ic_search" />
+                app:searchIcon="@drawable/ic_search"/>
         </androidx.appcompat.widget.Toolbar>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -54,7 +55,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:padding="8dp"
-            android:clipToPadding="false"/>
+            android:clipToPadding="false" />
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 </LinearLayout>
