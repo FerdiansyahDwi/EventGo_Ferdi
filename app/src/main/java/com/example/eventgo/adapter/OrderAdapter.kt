@@ -23,7 +23,7 @@ class OrderAdapter (
     private var orderList: List<Order>
 ) : RecyclerView.Adapter<OrderAdapter.OrderViewHolder>() {
 
-    private val BASE_URL = "http://192.168.30.249:8000"
+    private val BASE_URL = "http://10.44.16.73:8000"
 
     inner class OrderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvEventName: TextView = view.findViewById(R.id.tvEventName)
